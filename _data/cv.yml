@@ -125,9 +125,9 @@ coursework:
 # Drawn only from the CV and resume; no mechanism details ahead of publication.
 ongoing:
   - title: Connectivity for unassociated devices
-    status: In progress
-    when: Now
-    text: "Reaching a device that sits near a router but has never joined its network, from a remote host on the Internet and with no change to the router. A downlink to such a device already works; I am now building the medium access layer so several remote hosts can reach several unassociated devices, and making it reliable on routers that don't cooperate."
+    status: Paper under review
+    when: "2026"
+    text: "A protocol that lets a remote host on the Internet message a Wi-Fi device that has lost its connection, through an unmodified home router, by encoding data in brief bursts of router CPU load. Across three commercial routers and three continents it averaged 81.7% packet reception, and a recovery app built on it reconnected a stranded device in 20 of 20 trials."
   - title: Latency-based Wi-Fi subprotocol
     status: Paper under review
     when: "2024–26"
