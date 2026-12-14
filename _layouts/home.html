@@ -34,7 +34,7 @@ layout: base
 </section>
 
 <section class="sec wrap" id="current" aria-labelledby="current-title">
-  <h2 class="sec-head" id="current-title">Current work</h2>
+  <h2 class="sec-head" id="current-title">Under review</h2>
   <ul class="items">
     {%- for o in cv.ongoing %}
     <li class="item item-current">
@@ -42,13 +42,15 @@ layout: base
       <div class="item-body">
         <h3 class="item-title">{{ o.title }}</h3>
         <p class="item-authors">{{ o.text }}</p>
+        {%- if cv.ongoing_badges %}
         <p class="item-venue"><span class="badge badge-status">{{ o.status }}</span></p>
+        {%- endif %}
       </div>
     </li>
     {%- endfor %}
   </ul>
   {%- if cv.ongoing_coauthor %}
-  <h3 class="sub-head">Also under review, as co-author</h3>
+  <h3 class="sub-head">As co-author</h3>
   <ul class="rows rows-current">
     {%- for o in cv.ongoing_coauthor %}
     <li><span class="when">{{ o.area }}</span><div>{% assign ts = o.titles | default: o.title %}{% for t in ts %}<h3>{{ t }}</h3>{% endfor %}{% if o.role %}<p>{{ o.role }}</p>{% endif %}</div></li>

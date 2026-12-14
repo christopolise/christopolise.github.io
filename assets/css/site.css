@@ -433,7 +433,7 @@ html { scrollbar-color: var(--line-strong) transparent; }
 .item-abstract { max-width: 46rem; margin: 0; color: var(--ink); line-height: 1.65; }
 .item-panel .fig { max-width: 46rem; }
 
-/* Current work: publication-style rows; the period sits where a thumbnail would */
+/* Under review (#current): publication-style rows; the period sits where a thumbnail would */
 .item-when { padding-top: 0.2rem; font-size: var(--step--1); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .item-current .item-venue .badge { margin-left: 0; }
 .badge-status { color: var(--accent); border-color: color-mix(in oklch, var(--accent) 40%, transparent); background: var(--accent-soft); }

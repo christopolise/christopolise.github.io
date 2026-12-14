@@ -124,7 +124,11 @@ coursework:
   - Advanced Computer Networks
   - Professional Writing
 
-# "Current work" on the home page, styled like the publication rows.
+# "Under review" on the home page (section id #current), styled like the
+# publication rows. Everything here shares one status, so the heading says it;
+# set ongoing_badges to true to show each entry's status badge again (e.g. once
+# an in-progress project is added and the heading goes back to "Current work").
+ongoing_badges: false
 # Drawn only from the CV and resume; no mechanism details ahead of publication.
 ongoing:
   - title: Connectivity for unassociated devices
