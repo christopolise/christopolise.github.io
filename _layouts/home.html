@@ -51,7 +51,7 @@ layout: base
   <h3 class="sub-head">Also under review, as co-author</h3>
   <ul class="rows rows-current">
     {%- for o in cv.ongoing_coauthor %}
-    <li><span class="when">{{ o.area }}</span><div><h3>{{ o.title }}</h3>{% if o.role %}<p>{{ o.role }}</p>{% endif %}</div></li>
+    <li><span class="when">{{ o.area }}</span><div>{% assign ts = o.titles | default: o.title %}{% for t in ts %}<h3>{{ t }}</h3>{% endfor %}{% if o.role %}<p>{{ o.role }}</p>{% endif %}</div></li>
     {%- endfor %}
   </ul>
   {%- endif %}

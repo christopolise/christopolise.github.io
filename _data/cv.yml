@@ -138,14 +138,17 @@ ongoing:
 
 # Co-authored papers under review, listed below the ongoing work. Titles stay
 # general and venues unnamed until each is published (double-blind review).
-# Newest first. Optional `role`: one short line on what I contributed.
+# Newest first. Optional `role`: one short line on what I contributed. Papers
+# from one project share a row: list them under `titles` instead of `title`.
 ongoing_coauthor:
   - title: Physical-layer access point authentication
     area: Wireless security
     role: Extended it from simple microcontrollers to commercial off-the-shelf devices.
-  - title: Sustainable radon mitigation and its side effects
+  - titles:
+      - Side effects of radon mitigation
+      - Sustainable radon mitigation
     area: Indoor air quality
-    role: Two papers. Designed the mitigation system and maintained its radon sensors in the field.
+    role: Designed the mitigation system and maintained its radon sensors in the field.
   - title: Air quality from traffic cameras with multimodal LLMs
     area: Sensing
     role: Built the traffic-camera and air-quality dataset the models train on.
