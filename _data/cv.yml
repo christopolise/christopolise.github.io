@@ -142,9 +142,13 @@ ongoing:
 ongoing_coauthor:
   - title: Physical-layer access point authentication
     area: Wireless security
+    role: Extended it from simple microcontrollers to commercial off-the-shelf devices.
   - title: Side effects of radon mitigation
     area: Indoor air quality
+    role: Designed the mitigation system and maintained its radon sensors in the field.
   - title: Sustainable radon mitigation
     area: Indoor air quality
+    role: Devised the HVAC-scheduling approach to mitigation and ran its field deployment.
   - title: Air quality from traffic cameras with multimodal LLMs
     area: Sensing
+    role: Built the traffic-camera and air-quality dataset the models train on.
