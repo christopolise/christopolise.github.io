@@ -47,6 +47,14 @@ layout: base
     </li>
     {%- endfor %}
   </ul>
+  {%- if cv.ongoing_coauthor %}
+  <h3 class="sub-head">Also under review, as co-author</h3>
+  <ul class="rows rows-current">
+    {%- for o in cv.ongoing_coauthor %}
+    <li><span class="when">{{ o.area }}</span><div><h3>{{ o.title }}</h3></div></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
 </section>
 
 <section class="sec wrap" id="publications" aria-labelledby="publications-title">
