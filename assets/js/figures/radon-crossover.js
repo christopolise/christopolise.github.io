@@ -38,7 +38,11 @@
       statusAt: 1.3,     // s when the on/off rows start
       barsAt: 2.6,       // s when the yearly bars start
       tagAt: 3.9,        // s when the savings tag fades in
-      stillAt: 5         // s: frame shown as the thumbnail and when motion is reduced
+      foldAt: 8,         // s when the marks fold away before the next loop
+      fold: 0.6,         // s to fold away
+      loop: 8.6,         // s per loop
+      stillAt: 7.9       // s: frame shown as the thumbnail and when motion is reduced (just before
+                         // the fold, so a hover starts the rebuild almost at once)
     },
 
     draw: function (f, t) {
@@ -46,6 +50,10 @@
       var u = U.unit(f), narrow = W < 480, compact = f.compact;
       var L = layout(W, H, u, narrow, compact);
       var fs = function (n) { return Math.max(n * u, 10.5); };
+      // Build, hold, fold away, repeat; `grow` is a mark's progress within the loop.
+      var lt = t % cfg.loop;
+      var out = 1 - U.clamp((lt - cfg.foldAt) / cfg.fold, 0, 1);
+      var grow = function (start, dur) { return U.ease(lt, start, dur) * out; };
 
       if (!compact) {
         ctx.textAlign = "left"; ctx.fillStyle = c.ink; ctx.font = f.font(Math.max(13.5 * u, 12.5), 640);
@@ -79,7 +87,7 @@
       rows.forEach(function (row) {
         if (row.head) {
           if (compact) return;
-          var hk = U.ease(t, row.head === "By schedule" ? 0 : cfg.statusAt - 0.2, 0.5);
+          var hk = grow(row.head === "By schedule" ? 0 : cfg.statusAt - 0.2, 0.5);
           ctx.globalAlpha = hk;
           ctx.font = f.font(fs(10.5), 650); ctx.fillStyle = c.ink2; ctx.textAlign = "left";
           ctx.fillText(row.head, L.left, row.y);
@@ -90,7 +98,7 @@
           return;
         }
         var r = row.r, col = c[r.col];
-        var k = U.ease(t, row.start, cfg.grow);
+        var k = grow(row.start, cfg.grow);
         if (k <= 0) return;
         var cy = row.y - (compact ? 0 : 4 * u);
         if (!compact) {
@@ -123,7 +131,7 @@
       }
       YEAR.forEach(function (r, i) {
         var col = c[r.col];
-        var k = U.ease(t, cfg.barsAt + i * cfg.stagger, cfg.grow);
+        var k = grow(cfg.barsAt + i * cfg.stagger, cfg.grow);
         var top = L.bTop + i * L.bRow;
         var barH = compact ? L.bRow * 0.55 : Math.max(9 * u, 7);
         var barY = compact ? top : L.inline ? top - barH + 1 : top + Math.max(6 * u, 5);
@@ -146,7 +154,7 @@
         ctx.globalAlpha = 1;
       });
       if (!compact) {
-        var tk = U.ease(t, cfg.tagAt, 0.6);
+        var tk = grow(cfg.tagAt, 0.6);
         if (tk > 0) {
           var save = Math.round((1 - YEAR[2].hours / YEAR[0].hours) * 100);
           ctx.globalAlpha = tk;
