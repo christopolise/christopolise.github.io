@@ -1,5 +1,5 @@
 ---
-# Metadata from Crossref (DOI 10.1016/j.buildenv.2026.115737). No volume yet: add
+# Metadata from the publisher's BibTeX (DOI 10.1016/j.buildenv.2026.115737). No volume yet: add
 # it to the venue once assigned.
 title: "Crossover Experiment of Sustainable Radon Mitigation for a School in Utah: Radon Concentrations and Sustainability"
 authors: John D. Beard, Jenna P. Baker, <b>Christopher Kitras</b>, Scott C. Collingwood, Philip Lundrigan
@@ -10,7 +10,7 @@ month: 12
 doi: 10.1016/j.buildenv.2026.115737
 links:
 - text: ScienceDirect
-  url: https://doi.org/10.1016/j.buildenv.2026.115737
+  url: https://www.sciencedirect.com/science/article/pii/S0360132326015362
   note: Published version, Building and Environment
 fig: radon-crossover
 fig_aspect: 16/9
