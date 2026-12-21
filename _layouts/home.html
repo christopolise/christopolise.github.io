@@ -1,7 +1,7 @@
 ---
 layout: base
 ---
-{%- assign papers = site.publications | sort: "year" | reverse -%}
+{%- include by-recency.html works=site.publications -%}{%- assign papers = by_recency -%}
 {%- assign posters = site.posters | sort: "year" | reverse -%}
 {%- assign projects = site.proj | sort: "year" | reverse -%}
 {%- assign cv = site.data.cv -%}

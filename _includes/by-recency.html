@@ -1,0 +1,11 @@
+{%- comment -%}
+  Sorts include.works newest first into `by_recency`: by year, then, within a
+  year, entries with a `month` (1-12) newest first, followed by those without.
+{%- endcomment -%}
+{%- assign by_year = include.works | group_by: "year" | sort: "name" | reverse -%}
+{%- assign by_recency = "" | split: "" -%}
+{%- for g in by_year -%}
+  {%- assign dated = g.items | where_exp: "w", "w.month" | sort: "month" | reverse -%}
+  {%- assign undated = g.items | where_exp: "w", "w.month == nil" | reverse -%}
+  {%- assign by_recency = by_recency | concat: dated | concat: undated -%}
+{%- endfor -%}

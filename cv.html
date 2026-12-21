@@ -6,7 +6,7 @@ nav: cv
 description: Curriculum vitae of Christopher Kitras, PhD candidate in Electrical and Computer Engineering at Brigham Young University.
 ---
 {%- assign cv = site.data.cv -%}
-{%- assign papers = site.publications | sort: "year" | reverse -%}
+{%- include by-recency.html works=site.publications -%}{%- assign papers = by_recency -%}
 {%- assign posters = site.posters | sort: "year" | reverse -%}
 <div class="wrap">
   <header class="page-head">
